@@ -1,0 +1,1363 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x1D7AE1F3B6681D7F",
+      "device": "xc7z020clg484-1",
+      "gen_directory": "../../../../project_2.gen/sources_1/bd/top",
+      "name": "top",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2026.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "camera_rx_0": "",
+      "memory_buffer_0": "",
+      "vga_0": "",
+      "camera_controller_0": "",
+      "clk_wiz_0": "",
+      "Debouncer_0": "",
+      "roi_capture_0": "",
+      "rom_b1": "",
+      "rom_w1": "",
+      "dense_L1_0": "",
+      "ram_0": "",
+      "dense_L2_0": "",
+      "rom_b2": "",
+      "rom_w2": "",
+      "argmax_0": "",
+      "xlconstant_0": ""
+    },
+    "ports": {
+      "VGA_HS": {
+        "direction": "O"
+      },
+      "VGA_VS": {
+        "direction": "O"
+      },
+      "VGA_RGB": {
+        "direction": "O",
+        "left": "11",
+        "right": "0"
+      },
+      "camera_i": {
+        "direction": "I",
+        "left": "7",
+        "right": "0"
+      },
+      "pclk": {
+        "direction": "I"
+      },
+      "vsync_cam": {
+        "direction": "I"
+      },
+      "href_cam": {
+        "direction": "I"
+      },
+      "sioc": {
+        "direction": "O"
+      },
+      "siod": {
+        "direction": "IO"
+      },
+      "reset_cam": {
+        "type": "rst",
+        "direction": "O",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "pwdn_cam": {
+        "direction": "O"
+      },
+      "xclk": {
+        "direction": "O"
+      },
+      "mode": {
+        "direction": "I",
+        "left": "4",
+        "right": "0"
+      },
+      "sys_clock": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "top_sys_clock",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0"
+          }
+        }
+      },
+      "BTNC": {
+        "direction": "I"
+      },
+      "conf_finished": {
+        "direction": "O"
+      },
+      "digit": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "valid": {
+        "direction": "O"
+      },
+      "THR": {
+        "direction": "I",
+        "left": "2",
+        "right": "0"
+      }
+    },
+    "components": {
+      "camera_rx_0": {
+        "vlnv": "xilinx.com:module_ref:camera_rx:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_camera_rx_0_0",
+        "xci_path": "ip\\top_camera_rx_0_0\\top_camera_rx_0_0.xci",
+        "inst_hier_path": "camera_rx_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "camera_rx",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "data_o": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "camera_i": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "pclk": {
+            "direction": "I"
+          },
+          "addr_o": {
+            "direction": "O",
+            "left": "18",
+            "right": "0"
+          },
+          "vsync": {
+            "direction": "I"
+          },
+          "href": {
+            "direction": "I"
+          },
+          "px_ready": {
+            "direction": "O"
+          },
+          "mode": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          }
+        }
+      },
+      "memory_buffer_0": {
+        "vlnv": "xilinx.com:module_ref:memory_buffer:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_memory_buffer_0_0",
+        "xci_path": "ip\\top_memory_buffer_0_0\\top_memory_buffer_0_0.xci",
+        "inst_hier_path": "memory_buffer_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "memory_buffer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "data": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "clk_i": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "data_in": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "EN": {
+            "direction": "I"
+          },
+          "addr_i": {
+            "direction": "I",
+            "left": "18",
+            "right": "0"
+          },
+          "addr_o": {
+            "direction": "I",
+            "left": "18",
+            "right": "0"
+          },
+          "clk_o": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          }
+        }
+      },
+      "vga_0": {
+        "vlnv": "xilinx.com:module_ref:vga:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_vga_0_0",
+        "xci_path": "ip\\top_vga_0_0\\top_vga_0_0.xci",
+        "inst_hier_path": "vga_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "vga",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "data": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "hsync": {
+            "direction": "O"
+          },
+          "vsync": {
+            "direction": "O"
+          },
+          "RGB": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "addr_vga": {
+            "direction": "O",
+            "left": "18",
+            "right": "0"
+          },
+          "addr_h": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "addr_v": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          }
+        }
+      },
+      "camera_controller_0": {
+        "vlnv": "xilinx.com:module_ref:camera_controller:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_camera_controller_0_0",
+        "xci_path": "ip\\top_camera_controller_0_0\\top_camera_controller_0_0.xci",
+        "inst_hier_path": "camera_controller_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "camera_controller",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "resend": {
+            "direction": "I"
+          },
+          "config_finished": {
+            "direction": "O"
+          },
+          "sioc": {
+            "direction": "O"
+          },
+          "siod": {
+            "direction": "IO"
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "O"
+          },
+          "pwdn": {
+            "direction": "O"
+          },
+          "xclk": {
+            "direction": "O"
+          }
+        }
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "20",
+        "xci_name": "top_clk_wiz_0_0",
+        "xci_path": "ip\\top_clk_wiz_0_0\\top_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "CLKOUT2_JITTER": {
+            "value": "175.402"
+          },
+          "CLKOUT2_PHASE_ERROR": {
+            "value": "98.575"
+          },
+          "CLKOUT2_REQUESTED_OUT_FREQ": {
+            "value": "25"
+          },
+          "CLKOUT2_USED": {
+            "value": "true"
+          },
+          "CLK_IN1_BOARD_INTERFACE": {
+            "value": "sys_clock"
+          },
+          "CLK_OUT1_PORT": {
+            "value": "clk_100MHz"
+          },
+          "CLK_OUT2_PORT": {
+            "value": "clk_25MHz"
+          },
+          "MMCM_CLKOUT1_DIVIDE": {
+            "value": "40"
+          },
+          "NUM_OUT_CLKS": {
+            "value": "2"
+          },
+          "USE_BOARD_FLOW": {
+            "value": "true"
+          },
+          "USE_LOCKED": {
+            "value": "false"
+          },
+          "USE_RESET": {
+            "value": "false"
+          }
+        }
+      },
+      "Debouncer_0": {
+        "vlnv": "xilinx.com:module_ref:Debouncer:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_Debouncer_0_0",
+        "xci_path": "ip\\top_Debouncer_0_0\\top_Debouncer_0_0.xci",
+        "inst_hier_path": "Debouncer_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debouncer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "CLK": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "PUSH": {
+            "direction": "I"
+          },
+          "PE": {
+            "direction": "O"
+          }
+        }
+      },
+      "roi_capture_0": {
+        "vlnv": "xilinx.com:module_ref:roi_capture:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_roi_capture_0_0",
+        "xci_path": "ip\\top_roi_capture_0_0\\top_roi_capture_0_0.xci",
+        "inst_hier_path": "roi_capture_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "roi_capture",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "data_i": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "addr_h": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "addr_v": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "clk_i": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "data_o": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "addr_o": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "clk_o": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "THR": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          }
+        }
+      },
+      "rom_b1": {
+        "vlnv": "xilinx.com:module_ref:rom:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_rom_0_2",
+        "xci_path": "ip\\top_rom_0_2\\top_rom_0_2.xci",
+        "inst_hier_path": "rom_b1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "AW": {
+            "value": "7"
+          },
+          "DEPTH": {
+            "value": "128"
+          },
+          "DW": {
+            "value": "32"
+          },
+          "FILE": {
+            "value": "b1.mem"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "rom",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "addr": {
+            "direction": "I",
+            "left": "6",
+            "right": "0"
+          },
+          "dout": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "rom_w1": {
+        "vlnv": "xilinx.com:module_ref:rom:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_rom_0_3",
+        "xci_path": "ip\\top_rom_0_3\\top_rom_0_3.xci",
+        "inst_hier_path": "rom_w1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "FILE": {
+            "value": "W1.mem"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "rom",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "addr": {
+            "direction": "I",
+            "left": "16",
+            "right": "0"
+          },
+          "dout": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "dense_L1_0": {
+        "vlnv": "xilinx.com:module_ref:dense_L1:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_dense_L1_0_0",
+        "xci_path": "ip\\top_dense_L1_0_0\\top_dense_L1_0_0.xci",
+        "inst_hier_path": "dense_L1_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "dense_L1",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "start": {
+            "direction": "I"
+          },
+          "done": {
+            "direction": "O"
+          },
+          "x_addr": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "x_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "w_addr": {
+            "direction": "O",
+            "left": "16",
+            "right": "0"
+          },
+          "w_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "b_addr": {
+            "direction": "O",
+            "left": "6",
+            "right": "0"
+          },
+          "b_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "y_addr": {
+            "direction": "O",
+            "left": "6",
+            "right": "0"
+          },
+          "y_data": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "y_we": {
+            "direction": "O"
+          }
+        }
+      },
+      "ram_0": {
+        "vlnv": "xilinx.com:module_ref:ram:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_ram_0_0",
+        "xci_path": "ip\\top_ram_0_0\\top_ram_0_0.xci",
+        "inst_hier_path": "ram_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ram",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "we": {
+            "direction": "I"
+          },
+          "waddr": {
+            "direction": "I",
+            "left": "6",
+            "right": "0"
+          },
+          "din": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "raddr": {
+            "direction": "I",
+            "left": "6",
+            "right": "0"
+          },
+          "dout": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "dense_L2_0": {
+        "vlnv": "xilinx.com:module_ref:dense_L2:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_dense_L2_0_0",
+        "xci_path": "ip\\top_dense_L2_0_0\\top_dense_L2_0_0.xci",
+        "inst_hier_path": "dense_L2_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "dense_L2",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "start": {
+            "direction": "I"
+          },
+          "done": {
+            "direction": "O"
+          },
+          "x_addr": {
+            "direction": "O",
+            "left": "6",
+            "right": "0"
+          },
+          "x_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "w_addr": {
+            "direction": "O",
+            "left": "10",
+            "right": "0"
+          },
+          "w_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "b_addr": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "b_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "y_addr": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "y_data": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "y_we": {
+            "direction": "O"
+          }
+        }
+      },
+      "rom_b2": {
+        "vlnv": "xilinx.com:module_ref:rom:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_rom_b1_0",
+        "xci_path": "ip\\top_rom_b1_0\\top_rom_b1_0.xci",
+        "inst_hier_path": "rom_b2",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "AW": {
+            "value": "4"
+          },
+          "DEPTH": {
+            "value": "10"
+          },
+          "DW": {
+            "value": "32"
+          },
+          "FILE": {
+            "value": "b2.mem"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "rom",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "addr": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "dout": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "rom_w2": {
+        "vlnv": "xilinx.com:module_ref:rom:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_rom_w1_0",
+        "xci_path": "ip\\top_rom_w1_0\\top_rom_w1_0.xci",
+        "inst_hier_path": "rom_w2",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "AW": {
+            "value": "11"
+          },
+          "DEPTH": {
+            "value": "1280"
+          },
+          "FILE": {
+            "value": "W2.mem"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "rom",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "addr": {
+            "direction": "I",
+            "left": "10",
+            "right": "0"
+          },
+          "dout": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "argmax_0": {
+        "vlnv": "xilinx.com:module_ref:argmax:1.0",
+        "ip_revision": "1",
+        "xci_name": "top_argmax_0_0",
+        "xci_path": "ip\\top_argmax_0_0\\top_argmax_0_0.xci",
+        "inst_hier_path": "argmax_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "argmax",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "top_sys_clock",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "we": {
+            "direction": "I"
+          },
+          "idx": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "val": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "last": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "digit": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "valid": {
+            "direction": "O"
+          }
+        }
+      },
+      "xlconstant_0": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "ip_revision": "12",
+        "xci_name": "top_xlconstant_0_0",
+        "xci_path": "ip\\top_xlconstant_0_0\\top_xlconstant_0_0.xci",
+        "inst_hier_path": "xlconstant_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "9"
+          },
+          "CONST_WIDTH": {
+            "value": "4"
+          }
+        }
+      }
+    },
+    "nets": {
+      "Debouncer_0_PE": {
+        "ports": [
+          "Debouncer_0/PE",
+          "camera_controller_0/resend"
+        ]
+      },
+      "Net": {
+        "ports": [
+          "siod",
+          "camera_controller_0/siod"
+        ]
+      },
+      "PUSH_0_1": {
+        "ports": [
+          "BTNC",
+          "Debouncer_0/PUSH"
+        ]
+      },
+      "THR_0_1": {
+        "ports": [
+          "THR",
+          "roi_capture_0/THR"
+        ]
+      },
+      "argmax_0_digit": {
+        "ports": [
+          "argmax_0/digit",
+          "digit"
+        ]
+      },
+      "argmax_0_valid": {
+        "ports": [
+          "argmax_0/valid",
+          "valid"
+        ]
+      },
+      "camera_controller_0_config_finished": {
+        "ports": [
+          "camera_controller_0/config_finished",
+          "conf_finished"
+        ]
+      },
+      "camera_controller_0_pwdn": {
+        "ports": [
+          "camera_controller_0/pwdn",
+          "pwdn_cam"
+        ]
+      },
+      "camera_controller_0_reset": {
+        "ports": [
+          "camera_controller_0/reset",
+          "reset_cam"
+        ]
+      },
+      "camera_controller_0_sioc": {
+        "ports": [
+          "camera_controller_0/sioc",
+          "sioc"
+        ]
+      },
+      "camera_controller_0_xclk": {
+        "ports": [
+          "camera_controller_0/xclk",
+          "xclk"
+        ]
+      },
+      "camera_i_0_1": {
+        "ports": [
+          "camera_i",
+          "camera_rx_0/camera_i"
+        ]
+      },
+      "camera_rx_0_addr_o": {
+        "ports": [
+          "camera_rx_0/addr_o",
+          "memory_buffer_0/addr_i"
+        ]
+      },
+      "camera_rx_0_data_o": {
+        "ports": [
+          "camera_rx_0/data_o",
+          "memory_buffer_0/data_in"
+        ]
+      },
+      "camera_rx_0_px_ready": {
+        "ports": [
+          "camera_rx_0/px_ready",
+          "memory_buffer_0/EN"
+        ]
+      },
+      "clk_wiz_0_clk_100MHz": {
+        "ports": [
+          "clk_wiz_0/clk_100MHz",
+          "Debouncer_0/CLK",
+          "vga_0/clk",
+          "memory_buffer_0/clk_i",
+          "memory_buffer_0/clk_o",
+          "roi_capture_0/clk_i",
+          "roi_capture_0/clk_o"
+        ]
+      },
+      "clk_wiz_0_clk_25MHz": {
+        "ports": [
+          "clk_wiz_0/clk_25MHz",
+          "camera_controller_0/clk"
+        ]
+      },
+      "dense_L1_0_b_addr": {
+        "ports": [
+          "dense_L1_0/b_addr",
+          "rom_b1/addr"
+        ]
+      },
+      "dense_L1_0_done": {
+        "ports": [
+          "dense_L1_0/done",
+          "dense_L2_0/start"
+        ]
+      },
+      "dense_L1_0_w_addr": {
+        "ports": [
+          "dense_L1_0/w_addr",
+          "rom_w1/addr"
+        ]
+      },
+      "dense_L1_0_x_addr": {
+        "ports": [
+          "dense_L1_0/x_addr",
+          "roi_capture_0/addr_o"
+        ]
+      },
+      "dense_L1_0_y_addr": {
+        "ports": [
+          "dense_L1_0/y_addr",
+          "ram_0/waddr"
+        ]
+      },
+      "dense_L1_0_y_data": {
+        "ports": [
+          "dense_L1_0/y_data",
+          "ram_0/din"
+        ]
+      },
+      "dense_L1_0_y_we": {
+        "ports": [
+          "dense_L1_0/y_we",
+          "ram_0/we"
+        ]
+      },
+      "dense_L2_0_b_addr": {
+        "ports": [
+          "dense_L2_0/b_addr",
+          "rom_b2/addr"
+        ]
+      },
+      "dense_L2_0_w_addr": {
+        "ports": [
+          "dense_L2_0/w_addr",
+          "rom_w2/addr"
+        ]
+      },
+      "dense_L2_0_x_addr": {
+        "ports": [
+          "dense_L2_0/x_addr",
+          "ram_0/raddr"
+        ]
+      },
+      "dense_L2_0_y_addr": {
+        "ports": [
+          "dense_L2_0/y_addr",
+          "argmax_0/idx"
+        ]
+      },
+      "dense_L2_0_y_data": {
+        "ports": [
+          "dense_L2_0/y_data",
+          "argmax_0/val"
+        ]
+      },
+      "dense_L2_0_y_we": {
+        "ports": [
+          "dense_L2_0/y_we",
+          "argmax_0/we"
+        ]
+      },
+      "href_0_1": {
+        "ports": [
+          "href_cam",
+          "camera_rx_0/href"
+        ]
+      },
+      "memory_buffer_0_data": {
+        "ports": [
+          "memory_buffer_0/data",
+          "vga_0/data",
+          "roi_capture_0/data_i"
+        ]
+      },
+      "mode_0_1": {
+        "ports": [
+          "mode",
+          "camera_rx_0/mode"
+        ]
+      },
+      "pclk_0_1": {
+        "ports": [
+          "pclk",
+          "camera_rx_0/pclk"
+        ]
+      },
+      "ram_0_dout": {
+        "ports": [
+          "ram_0/dout",
+          "dense_L2_0/x_data"
+        ]
+      },
+      "roi_capture_0_data_o": {
+        "ports": [
+          "roi_capture_0/data_o",
+          "dense_L1_0/x_data"
+        ]
+      },
+      "rom_0_dout": {
+        "ports": [
+          "rom_b1/dout",
+          "dense_L1_0/b_data"
+        ]
+      },
+      "rom_1_dout": {
+        "ports": [
+          "rom_w1/dout",
+          "dense_L1_0/w_data"
+        ]
+      },
+      "rom_b2_dout": {
+        "ports": [
+          "rom_b2/dout",
+          "dense_L2_0/b_data"
+        ]
+      },
+      "rom_w2_dout": {
+        "ports": [
+          "rom_w2/dout",
+          "dense_L2_0/w_data"
+        ]
+      },
+      "sys_clock_1": {
+        "ports": [
+          "sys_clock",
+          "clk_wiz_0/clk_in1",
+          "rom_b1/clk",
+          "rom_w1/clk",
+          "dense_L1_0/clk",
+          "ram_0/clk",
+          "dense_L2_0/clk",
+          "rom_w2/clk",
+          "rom_b2/clk",
+          "argmax_0/clk"
+        ]
+      },
+      "vga_0_RGB": {
+        "ports": [
+          "vga_0/RGB",
+          "VGA_RGB"
+        ]
+      },
+      "vga_0_addr_h": {
+        "ports": [
+          "vga_0/addr_h",
+          "roi_capture_0/addr_h"
+        ]
+      },
+      "vga_0_addr_v": {
+        "ports": [
+          "vga_0/addr_v",
+          "roi_capture_0/addr_v"
+        ]
+      },
+      "vga_0_addr_vga": {
+        "ports": [
+          "vga_0/addr_vga",
+          "memory_buffer_0/addr_o"
+        ]
+      },
+      "vga_0_hsync": {
+        "ports": [
+          "vga_0/hsync",
+          "VGA_HS"
+        ]
+      },
+      "vga_0_vsync": {
+        "ports": [
+          "vga_0/vsync",
+          "VGA_VS",
+          "dense_L1_0/start"
+        ]
+      },
+      "vsync_0_1": {
+        "ports": [
+          "vsync_cam",
+          "camera_rx_0/vsync"
+        ]
+      },
+      "xlconstant_0_dout": {
+        "ports": [
+          "xlconstant_0/dout",
+          "argmax_0/last"
+        ]
+      }
+    }
+  }
+}
